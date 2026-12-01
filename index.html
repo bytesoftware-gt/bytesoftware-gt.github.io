@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ByTe Software · Desarrollo de software en Quetzaltenango</title>
+<meta name="description" content="Estudio de desarrollo de software en Quetzaltenango, Guatemala. Páginas web, catálogos digitales con pedidos por WhatsApp y sistemas a la medida para negocios.">
+<meta name="theme-color" content="#F5F4EF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_GT">
+<meta property="og:title" content="ByTe Software · Desarrollo de software en Quetzaltenango">
+<meta property="og:description" content="Páginas web, catálogos digitales y sistemas a la medida para negocios de Guatemala.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04060C; --bg2:#070B15; --panel:#0A0F1C; --panel2:#0D1324;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.14); --line3:rgba(255,255,255,.24);
+  --tx:#EDF1F7; --tx2:#A2ACBE; --tx3:#687286;
+  --blue:#2F8CFF; --blue-d:#1E6BFF; --cyan:#38D6FF; --wa:#25D366;
+  --f:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --serif:'Instrument Serif',Georgia,serif;
+  --brand:'Michroma',var(--f);
+  --wrap:1200px;
+  --ease:cubic-bezier(.16,.84,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--f);font-size:16px;line-height:1.65;color:var(--tx);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:200;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--cyan);outline-offset:3px}
+::selection{background:rgba(47,140,255,.35)}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+@media (min-width:768px){.wrap{width:min(100% - 80px,var(--wrap))}}
+
+/* ---------- piezas comunes ---------- */
+.label{display:inline-flex;align-items:center;gap:10px;font:500 11.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:0}
+.label::before{content:"";width:6px;height:6px;background:var(--blue);box-shadow:0 0 10px rgba(47,140,255,.9);flex:none}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.grad{background:linear-gradient(100deg,#8FE6FF 0%,var(--blue) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:6px;font:500 15px/1 var(--f);letter-spacing:-.005em;cursor:pointer;border:1px solid transparent;position:relative;overflow:hidden;transition:background .3s,border-color .3s,color .3s,box-shadow .3s,transform .3s var(--ease)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--pri{background:var(--tx);color:#05080F;box-shadow:0 0 0 0 rgba(47,140,255,0)}
+.btn--pri:hover{background:#fff;box-shadow:0 0 0 4px rgba(47,140,255,.18),0 12px 40px -10px rgba(47,140,255,.6)}
+.btn--sec{background:rgba(255,255,255,.02);border-color:var(--line2);color:var(--tx)}
+.btn--sec:hover{border-color:var(--line3);background:rgba(255,255,255,.05)}
+.btn--sec svg.wa-ic{color:var(--wa)}
+.btn--pri svg.wa-ic{color:#0f9d4a}
+.btn .flecha{transition:transform .3s var(--ease)}
+.btn:hover .flecha{transform:translateX(3px)}
+.btn--sm{height:40px;padding:0 16px;font-size:14px}
+.aviso{position:relative;z-index:90;background:#1a1405;border-bottom:1px solid rgba(255,194,77,.35);color:#FFD789;font:12.5px/1.5 var(--mono);padding:9px 16px;text-align:center}
+.aviso code{color:#fff}
+
+/* ---------- encabezado ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:80;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+.aviso ~ .top{top:auto;position:sticky}
+.top.solido{background:rgba(4,6,12,.78);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .b{width:30px;height:auto;filter:drop-shadow(0 0 8px rgba(56,214,255,.4))}
+.marca__txt{font:600 15px/1 var(--f);letter-spacing:-.01em}
+.marca__txt span{color:var(--tx3);font-weight:400}
+.menu{display:none;align-items:center;gap:34px;font-size:14px;color:var(--tx2)}
+.menu a{position:relative;transition:color .25s}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.menu a:hover{color:var(--tx)}
+.menu a:hover::after{transform:scaleX(1)}
+@media (min-width:900px){.menu{display:flex}}
+
+/* ---------- portada ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(88px,12vh,110px) 0 0;overflow:hidden;isolation:isolate}
+.hero__guias{position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:calc(100% / 6) 100%;
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 35%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 50% 35%,#000 20%,transparent 75%);opacity:.7}
+.hero__luz{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),rgba(47,140,255,.10),transparent 60%),
+             radial-gradient(900px 520px at 50% 22%,rgba(30,107,255,.16),transparent 65%)}
+.hero__in{text-align:center;display:flex;flex-direction:column;align-items:center}
+.logo-stage{position:relative;width:clamp(116px,min(15vw,19vh),200px);aspect-ratio:830/680;margin-bottom:22px}
+.logo-stage::before{content:"";position:absolute;inset:-70%;background:radial-gradient(closest-side,rgba(47,140,255,.42),rgba(30,107,255,.12) 45%,transparent);filter:blur(8px);opacity:0;animation:aparecer 1.8s var(--ease) .2s forwards}
+.anillo{position:absolute;left:50%;top:50%;width:250%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:0;animation:aparecer 2s var(--ease) .9s forwards}
+.anillo svg{width:100%;height:100%;animation:girar 120s linear infinite}
+.logo-stage .bm{position:relative;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 22px rgba(56,214,255,.55)) drop-shadow(0 0 60px rgba(30,107,255,.45))}
+@keyframes aparecer{to{opacity:1}}
+@keyframes girar{to{transform:rotate(360deg)}}
+.bm .sq{transform-box:fill-box;transform-origin:center;animation:cuadro 1.15s cubic-bezier(.2,.9,.25,1.1) both;animation-delay:var(--d)}
+@keyframes cuadro{from{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}to{transform:none;opacity:.95}}
+.bm .cuerpo{transform-box:fill-box;transform-origin:center;animation:cuerpo 1.1s var(--ease) .4s both}
+@keyframes cuerpo{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.bm .flota{animation:flotar 8s ease-in-out 2s infinite}
+@keyframes flotar{50%{transform:translateY(-8px)}}
+.bm .barrido{animation:barrido 7s ease-in-out 1.6s infinite}
+@keyframes barrido{0%{transform:translateX(-320px) skewX(-18deg)}30%,100%{transform:translateX(1150px) skewX(-18deg)}}
+
+.wordmark{width:clamp(170px,min(18vw,26vh),240px);margin-bottom:clamp(24px,4vh,40px)}
+.wordmark svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 18px rgba(80,150,255,.3))}
+.wordmark .wl{opacity:0;animation:letra .9s var(--ease) forwards;animation-delay:calc(1.05s + var(--k) * .08s)}
+@keyframes letra{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.wordmark__sub{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.wordmark__sub i{height:1px;width:22%;background:linear-gradient(90deg,transparent,var(--blue));transform:scaleX(0);transform-origin:right;animation:linea 1s var(--ease) 1.45s forwards}
+.wordmark__sub i:last-child{background:linear-gradient(270deg,transparent,var(--blue));transform-origin:left}
+.wordmark__sub span{font:10px/1 var(--brand);letter-spacing:.62em;padding-left:.62em;color:#4AA3FF;text-shadow:0 0 14px rgba(47,140,255,.7);opacity:0;animation:aparecer 1s ease 1.4s forwards}
+@keyframes linea{to{transform:none}}
+
+.hero h1{font-size:clamp(2.3rem,min(5.4vw,7.6vh),4.6rem);line-height:1.04;font-weight:500;letter-spacing:-.045em;margin:16px 0 20px;max-width:24ch;text-wrap:balance}
+.hero h1 .serif{font-size:1.1em;line-height:.9}
+.hero__sub{color:var(--tx2);font-size:clamp(1rem,1.5vw,1.15rem);max-width:40em;margin:0}
+.hero__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(24px,4vh,36px)}
+.in-1,.in-2,.in-3,.in-4{opacity:0;transform:translateY(16px);animation:subir 1s var(--ease) forwards}
+.in-1{animation-delay:1.55s}.in-2{animation-delay:1.7s}.in-3{animation-delay:1.85s}.in-4{animation-delay:2s}
+@keyframes subir{to{opacity:1;transform:none}}
+@media (max-width:600px){.hero .label{display:block;text-align:center;font-size:10.5px}.hero .label::before{display:none}}
+/* respaldo: si un navegador no corre las animaciones, el contenido igual aparece */
+.listo .in-1,.listo .in-2,.listo .in-3,.listo .in-4,.listo .wordmark .wl,.listo .wordmark__sub span,.listo .anillo,.listo .logo-stage::before{opacity:1}
+.listo .wordmark__sub i{transform:none}
+
+.hero__indice{margin-top:auto;padding-top:clamp(36px,6vh,64px)}
+.hero__indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+@media (min-width:768px){.hero__indice ol{grid-template-columns:repeat(5,1fr)}}
+.hero__indice a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 4px 18px;border-right:1px solid var(--line);font-size:14px;color:var(--tx2);transition:color .3s,background .3s}
+.hero__indice li:nth-child(2n) a{border-right:0}
+.hero__indice li:last-child{grid-column:1/-1}
+.hero__indice li:last-child a{border-right:0;border-top:1px solid var(--line)}
+@media (min-width:768px){.hero__indice li:nth-child(2n) a{border-right:1px solid var(--line)}.hero__indice li:last-child{grid-column:auto}.hero__indice li:last-child a{border-top:0}.hero__indice a{padding:20px 18px 24px}}
+.hero__indice a span{font:12px var(--mono);color:var(--tx3)}
+.hero__indice a:hover{color:var(--tx);background:linear-gradient(180deg,rgba(47,140,255,.07),transparent)}
+
+/* ---------- secciones ---------- */
+.sec{padding:110px 0;border-top:1px solid var(--line);position:relative}
+@media (min-width:900px){.sec{padding:150px 0}}
+.sec__grid{display:grid;gap:26px}
+.sec__grid > .label{align-self:start}
+@media (min-width:900px){.sec__grid{grid-template-columns:240px 1fr;gap:40px}.sec__grid > .label{position:sticky;top:104px;margin-top:10px}}
+.sec h2{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.04;font-weight:500;letter-spacing:-.042em;margin:0;max-width:18ch;text-wrap:balance}
+.sec__intro{color:var(--tx2);max-width:36em;margin:22px 0 0;font-size:1.05rem}
+
+/* 01 presentación */
+.manifiesto{font-size:clamp(1.45rem,2.7vw,2.35rem);line-height:1.28;font-weight:400;letter-spacing:-.03em;margin:0;max-width:30ch;color:var(--tx)}
+.manifiesto em{font-style:normal;color:var(--tx3)}
+.pilares{display:grid;gap:0;margin-top:72px;border-top:1px solid var(--line)}
+@media (min-width:768px){.pilares{grid-template-columns:repeat(3,1fr)}}
+.pilar{padding:28px 0 8px}
+@media (min-width:768px){.pilar{padding:30px 30px 8px 0;border-right:1px solid var(--line)}.pilar+.pilar{padding-left:30px}.pilar:last-child{border-right:0}}
+.pilar__n{font:12px var(--mono);color:var(--blue)}
+.pilar h3{font-size:1.15rem;font-weight:500;letter-spacing:-.02em;margin:18px 0 8px}
+.pilar p{margin:0;color:var(--tx2);font-size:.96rem}
+
+/* 02 servicios */
+.servicios{margin-top:64px;border-top:1px solid var(--line)}
+.srv{position:relative;display:grid;gap:14px;padding:34px 0 36px;border-bottom:1px solid var(--line);transition:background .4s}
+.srv::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:linear-gradient(90deg,var(--blue),var(--cyan) 40%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.srv:hover::before{transform:scaleX(1)}
+@media (min-width:900px){.srv{grid-template-columns:70px 1.15fr 1fr;gap:40px;padding:44px 0 46px}}
+.srv__n{font:13px var(--mono);color:var(--tx3);padding-top:6px}
+.srv h3{font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
+.srv p{margin:0;color:var(--tx2);max-width:34em}
+.srv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start;padding-top:6px}
+.srv li{display:grid;grid-template-columns:16px 1fr;gap:12px;font-size:.95rem;color:#C9D1DF}
+.srv li::before{content:"";width:5px;height:5px;margin-top:10px;background:var(--blue)}
+.srv__inc{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.proceso{margin-top:96px}
+.proceso h3{font-size:1.35rem;font-weight:500;letter-spacing:-.02em;margin:18px 0 34px}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:0}
+@media (min-width:768px){.pasos{grid-template-columns:repeat(4,1fr)}}
+.paso{position:relative;padding:26px 0 26px 30px;border-left:1px solid var(--line2)}
+@media (min-width:768px){.paso{padding:34px 28px 0 0;border-left:0;border-top:1px solid var(--line2)}}
+.paso::before{content:"";position:absolute;left:-4px;top:30px;width:7px;height:7px;background:var(--bg);border:1px solid var(--blue);box-shadow:0 0 10px rgba(47,140,255,.6)}
+@media (min-width:768px){.paso::before{left:0;top:-4px}}
+.paso span{font:12px var(--mono);color:var(--blue)}
+.paso h4{font-size:1.05rem;font-weight:500;margin:10px 0 6px;letter-spacing:-.015em}
+.paso p{margin:0;color:var(--tx2);font-size:.93rem}
+
+/* 03 disponible */
+.producto{margin-top:72px}
+.pr__top{display:grid;gap:48px;align-items:center}
+@media (min-width:1000px){.pr__top{grid-template-columns:5fr 7fr;gap:56px}}
+.pr__tag{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:12px var(--mono);color:var(--tx3);text-transform:uppercase;letter-spacing:.08em}
+.pr__tag b{font-weight:500;color:#7CF2C0;border:1px solid rgba(46,229,157,.35);background:rgba(46,229,157,.06);padding:4px 8px;border-radius:4px}
+.pr__nombre{font-size:clamp(2.4rem,4.6vw,3.6rem);font-weight:500;letter-spacing:-.045em;line-height:1;margin:22px 0 8px}
+.pr__tipo{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:#9FC6FF;margin:0 0 18px;line-height:1.3}
+.pr__desc{color:var(--tx2);margin:0 0 30px;max-width:34em}
+.ficha{margin:0 0 32px;border-top:1px solid var(--line)}
+.ficha div{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.ficha dt{font:11.5px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--tx3)}
+.ficha dd{margin:0;color:#D5DCE8}
+.pr__cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.equipos{position:relative;padding-bottom:6%}
+.laptop{position:relative}
+.laptop__lid{position:relative;padding:2.2% 2.2% 3%;border-radius:14px 14px 3px 3px;background:linear-gradient(180deg,#121829,#0a0e1a);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 100px -40px rgba(0,0,0,1),0 0 160px -50px rgba(47,140,255,.55)}
+.laptop__lid::before{content:"";position:absolute;top:1%;left:50%;width:5px;height:5px;border-radius:50%;background:#20283f;transform:translateX(-50%)}
+.laptop__screen{position:relative;display:block;width:100%;aspect-ratio:800/499;overflow:hidden;border-radius:3px;background:#060912;cursor:zoom-in;border:0;padding:0}
+.laptop__screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.02);transition:opacity .6s,transform .9s var(--ease)}
+.laptop__screen img.on{opacity:1;transform:none}
+.laptop__screen::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.06),transparent 35%);pointer-events:none}
+.laptop__base{position:relative;height:clamp(9px,1.5vw,15px);margin:0 -7%;border-radius:2px 2px 14px 14px;background:linear-gradient(180deg,#3a4466,#1a2036 45%,#0b0f1c)}
+@media (max-width:699px){.laptop__base{margin:0 -2.5%}}
+.laptop__base::before{content:"";position:absolute;left:50%;top:0;width:14%;height:40%;transform:translateX(-50%);border-radius:0 0 6px 6px;background:#0d1120}
+.equipos .phone{position:absolute;left:-5%;bottom:0;--w:clamp(96px,17%,150px);z-index:2}
+@media (max-width:699px){.equipos .phone{display:none}.equipos{padding-bottom:0}}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;margin-top:30px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.02)}
+.tab{font:12px/1 var(--mono);letter-spacing:.04em;padding:10px 14px;border-radius:5px;border:0;background:transparent;color:var(--tx3);cursor:pointer;transition:color .25s,background .25s}
+.tab:hover{color:var(--tx)}
+.tab[aria-selected="true"]{background:rgba(255,255,255,.08);color:var(--tx)}
+.pie{color:var(--tx2);font-size:.92rem;margin:14px 0 0;min-height:1.6em}
+.equipos__ctrl{text-align:center}
+@media (min-width:700px){.equipos__ctrl{padding-left:12%}}
+
+.phone{--w:200px;position:relative;flex:none;width:var(--w);padding:calc(var(--w)*.035);padding-top:calc(var(--w)*.075);border-radius:calc(var(--w)*.15);background:linear-gradient(160deg,#252e48,#0a0e1b 40%,#121829);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -26px rgba(0,0,0,1),inset 0 0 0 1px rgba(255,255,255,.05);cursor:zoom-in;border:0;display:block}
+.phone::before{content:"";position:absolute;top:calc(var(--w)*.03);left:50%;width:24%;height:calc(var(--w)*.024);transform:translateX(-50%);border-radius:99px;background:#020309}
+.phone img{width:100%;aspect-ratio:1080/2090;object-fit:cover;object-position:top;border-radius:calc(var(--w)*.105);background:#0a0f1c}
+
+.flujo{margin-top:120px;display:grid;gap:40px}
+@media (min-width:1000px){.flujo{grid-template-columns:4fr 8fr;gap:56px;align-items:center}}
+.flujo h4{font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:500;letter-spacing:-.035em;line-height:1.1;margin:18px 0 14px}
+.flujo__txt p{color:var(--tx2);margin:0}
+.ahorro{margin-top:30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:22px 24px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(135deg,rgba(47,140,255,.08),transparent 60%)}
+.ahorro strong{font:500 2rem/1 var(--mono);letter-spacing:-.04em;color:var(--tx);position:relative}
+.ahorro strong::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:1.5px;background:var(--tx3);transform:rotate(-8deg)}
+.ahorro p{margin:0;font-size:.92rem;color:var(--tx2)}
+.ahorro p b{display:block;color:var(--tx);font-weight:500;font-size:1rem;margin-bottom:2px}
+.telefonos{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px;margin:0 -20px;scrollbar-width:none}
+.telefonos::-webkit-scrollbar{display:none}
+@media (min-width:1000px){.telefonos{justify-content:flex-end;overflow:visible;padding:0;margin:0;gap:24px}}
+.telefonos figure{margin:0;scroll-snap-align:center;display:grid;gap:16px}
+.telefonos .phone{--w:clamp(190px,58vw,220px)}
+@media (min-width:1000px){.telefonos .phone{--w:clamp(170px,15vw,210px)}.telefonos figure:nth-child(2){transform:translateY(-28px)}}
+.telefonos figcaption{display:flex;gap:10px;align-items:baseline;font-size:.93rem;color:var(--tx2)}
+.telefonos figcaption span{font:12px var(--mono);color:var(--blue)}
+
+.claves{margin-top:120px;display:grid;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+@media (min-width:640px){.claves{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.claves{grid-template-columns:repeat(4,1fr)}}
+.clave{padding:30px 26px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .4s}
+.clave:hover{background:linear-gradient(180deg,rgba(47,140,255,.06),transparent)}
+.clave svg{width:24px;height:24px;color:var(--blue)}
+.clave h5{font-size:1.06rem;font-weight:500;letter-spacing:-.015em;margin:22px 0 8px}
+.clave p{margin:0;color:var(--tx2);font-size:.93rem}
+
+.inversion{margin-top:56px;display:grid;gap:22px;align-items:center;padding:30px 0 0;border-top:1px solid var(--line)}
+@media (min-width:800px){.inversion{grid-template-columns:1fr auto}}
+.inversion small{font:11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+.inversion p{margin:6px 0 0;font-size:1.25rem;letter-spacing:-.02em}
+.inversion p span{color:var(--tx2);font-size:1rem}
+.proximo{margin-top:110px;padding:34px;border:1px dashed var(--line2);border-radius:10px;display:grid;gap:12px;color:var(--tx2)}
+.proximo strong{color:var(--tx);font-weight:500;font-size:1.15rem}
+
+/* 04 próximamente */
+.pronto{position:relative;margin-top:72px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(760px 420px at 12% 0%,rgba(47,140,255,.13),transparent 62%),linear-gradient(180deg,#090e1a,#05070e)}
+.pronto::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px;
+  -webkit-mask-image:linear-gradient(120deg,#000,transparent 70%);mask-image:linear-gradient(120deg,#000,transparent 70%)}
+.pronto__grid{display:grid;gap:48px;padding:clamp(24px,4.4vw,60px)}
+.pronto__grid > *{min-width:0}
+@media (min-width:1000px){.pronto__grid{grid-template-columns:5fr 6fr;gap:56px;align-items:center}}
+.estado{display:inline-flex;align-items:center;gap:9px;font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#FFCF85;border:1px solid rgba(255,194,77,.35);background:rgba(255,194,77,.06);padding:6px 10px;border-radius:4px}
+.estado i{width:7px;height:7px;border-radius:50%;background:#FFC24D;animation:latido 2s ease-out infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(255,194,77,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,194,77,0)}}
+.pronto__logo{position:relative;width:min(280px,72%);margin:34px 0 26px}
+.pronto__logo::before{content:"";position:absolute;inset:-35% -20%;background:radial-gradient(closest-side,rgba(47,140,255,.32),transparent);filter:blur(6px);z-index:-1}
+.pronto__logo img{width:100%;height:auto;filter:drop-shadow(0 0 14px rgba(56,150,255,.55)) drop-shadow(0 0 46px rgba(30,107,255,.4))}
+.pronto .pr__nombre{margin-top:0}
+.modulos{list-style:none;margin:10px 0 32px;padding:0;border-top:1px solid var(--line)}
+.modulos li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.93rem;color:var(--tx2)}
+.modulos span{font:12px/1.9 var(--mono);color:var(--blue)}
+.modulos b{display:block;color:var(--tx);font-weight:500;margin-bottom:1px}
+.pronto__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.pronto__cta small{font:12px var(--mono);color:var(--tx3)}
+
+.concepto{border:1px solid var(--line2);border-radius:10px;background:rgba(5,8,16,.88);overflow:hidden;box-shadow:0 50px 100px -45px rgba(0,0,0,1),0 0 140px -50px rgba(47,140,255,.5)}
+.concepto__bar{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--tx2)}
+.concepto__bar .pts{display:flex;gap:6px}
+.concepto__bar > span:nth-child(2){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:519px){.concepto__bar .pts{display:none}.concepto__bar{font-size:11px}}
+.concepto__bar .pts i{width:8px;height:8px;border-radius:50%;background:#1c2438}
+.concepto__resumen{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 16px 12px;font:12px var(--mono);color:var(--tx2)}
+.concepto__resumen span{display:inline-flex;align-items:center;gap:8px}
+.concepto__resumen i{width:8px;height:8px;border-radius:2px}
+.c-libre{background:#2EE59D}.c-ocupada{background:var(--blue)}.c-limpieza{background:#FFC24D}
+.habs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 16px 18px}
+@media (min-width:520px){.habs{grid-template-columns:repeat(4,1fr)}}
+.hab{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:96px;padding:12px;border:1px solid var(--line2);border-radius:7px;font:12px var(--mono);transition:border-color .4s}
+.hab__top{display:flex;justify-content:space-between;align-items:center;color:var(--tx)}
+.hab__top svg{width:16px;height:16px;color:#8FC2FF}
+.hab__t{font-size:17px;letter-spacing:-.02em;color:var(--tx);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.hab__e{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.hab--libre .hab__e{color:#7CF2C0}
+.hab--ocupada{background:linear-gradient(180deg,rgba(47,140,255,.17),rgba(47,140,255,.04));border-color:rgba(47,140,255,.45)}
+.hab--ocupada .hab__e{color:#8FC2FF}
+.hab--limpieza{border-style:dashed;border-color:rgba(255,194,77,.4)}
+.hab--limpieza .hab__e{color:#FFCF85}
+
+/* 05 contacto */
+.contacto{display:grid;gap:56px}
+@media (min-width:900px){.contacto{grid-template-columns:1.1fr .9fr;align-items:end}}
+.contacto h2{font-size:clamp(2.6rem,6vw,5rem);max-width:12ch}
+.datos{border-top:1px solid var(--line)}
+.dato{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.dato dt{font:11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tx3)}
+.dato dd{margin:0}
+.dato a{display:inline-flex;align-items:center;gap:10px;transition:color .25s}
+.dato a:hover{color:var(--cyan)}
+.dato svg{width:18px;height:18px}
+.pie-pag{border-top:1px solid var(--line);padding:30px 0 120px;color:var(--tx3);font-size:13px}
+.pie-pag .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+.pie-pag .marca .b{width:22px}
+
+/* ---------- WhatsApp flotante y visor ---------- */
+.wa-flota{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:70;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(10,15,28,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line2);color:var(--wa);box-shadow:0 16px 40px -12px rgba(0,0,0,.9);transform:translateY(130px);transition:transform .5s var(--ease),border-color .3s}
+.wa-flota:hover{border-color:rgba(37,211,102,.6)}
+.wa-flota.ver{transform:none}
+.wa-flota svg{width:24px;height:24px}
+.visor{border:0;padding:0;background:transparent;max-width:min(96vw,1120px);max-height:94vh;overflow:visible;color:var(--tx)}
+.visor::backdrop{background:rgba(3,5,10,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.visor img{max-width:100%;max-height:84vh;margin:auto;border-radius:8px;box-shadow:0 0 0 1px var(--line2),0 40px 100px rgba(0,0,0,.8)}
+.visor p{text-align:center;color:var(--tx2);margin:16px 0 0;font-size:.95rem}
+.visor button{position:absolute;top:-18px;right:-8px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:#0b1020;font-size:20px;line-height:1;cursor:pointer}
+
+/* ---------- aparición ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.in-1,.in-2,.in-3,.in-4,.wordmark .wl,.wordmark__sub span,.anillo,.logo-stage::before{opacity:1!important;transform:none!important}
+  .wordmark__sub i{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<style id="tema">
+/* =====================================================================
+   TEMA: portada negra (banner) + resto en blanco papel
+   Se carga después del estilo base y lo sobrescribe.
+   ===================================================================== */
+:root{
+  --bg:#F5F4EF; --bg2:#EFEDE6; --panel:#FFFFFF; --panel2:#FBFAF7;
+  --line:rgba(14,17,22,.09); --line2:rgba(14,17,22,.16); --line3:rgba(14,17,22,.30);
+  --tx:#0E1116; --tx2:#4A515E; --tx3:#868C97;
+  --blue:#1F5FE0; --blue-d:#1A4FC0; --cyan:#1F5FE0;
+  /* colores del banner negro */
+  --d-tx:#EDF1F7; --d-tx2:#A2ACBE; --d-tx3:#687286;
+  --d-line:rgba(255,255,255,.075); --d-line2:rgba(255,255,255,.14); --d-line3:rgba(255,255,255,.24);
+}
+body::after{opacity:.05;mix-blend-mode:multiply}
+::selection{background:rgba(31,95,224,.16)}
+:focus-visible{outline-color:var(--blue)}
+
+/* ---------- piezas comunes (en blanco) ---------- */
+.label::before{box-shadow:none}
+.grad{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--blue)}
+.btn--pri{background:var(--tx);color:#fff}
+.btn--pri:hover{background:#000;box-shadow:0 10px 24px -12px rgba(14,17,22,.55)}
+.btn--pri svg.wa-ic{color:#3BE07C}
+.btn--sec{background:#fff;border-color:var(--line2);color:var(--tx)}
+.btn--sec:hover{background:#fff;border-color:var(--tx)}
+.btn--sec svg.wa-ic{color:#14A24A}
+
+/* ---------- banner negro de la portada ---------- */
+.hero,.top.oscuro{--tx:var(--d-tx);--tx2:var(--d-tx2);--tx3:var(--d-tx3);--line:var(--d-line);--line2:var(--d-line2);--line3:var(--d-line3);--blue:#2F8CFF;--cyan:#38D6FF;color:var(--tx)}
+.hero{background:#04060C;border-radius:0 0 22px 22px}
+@media (min-width:900px){.hero{border-radius:0 0 36px 36px}}
+.hero .label::before{box-shadow:0 0 10px rgba(47,140,255,.9)}
+.hero .grad{background:linear-gradient(100deg,#8FE6FF 0%,#2F8CFF 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .btn--pri,.top.oscuro .btn--pri{background:#EDF1F7;color:#05080F}
+.hero .btn--pri:hover{background:#fff;box-shadow:0 0 0 4px rgba(47,140,255,.18),0 12px 40px -10px rgba(47,140,255,.6)}
+.hero .btn--sec,.top.oscuro .btn--sec{background:rgba(255,255,255,.02);border-color:var(--line2);color:var(--tx)}
+.hero .btn--sec:hover,.top.oscuro .btn--sec:hover{border-color:var(--line3);background:rgba(255,255,255,.05)}
+.hero .btn--sec svg.wa-ic{color:#25D366}
+
+/* encabezado: oscuro sobre el banner, claro en el resto */
+.top.solido{background:rgba(245,244,239,.86);border-color:var(--line)}
+.top.oscuro.solido{background:rgba(4,6,12,.78)}
+.marca .b{filter:none}
+.top.oscuro .marca .b{filter:drop-shadow(0 0 8px rgba(56,214,255,.4))}
+
+/* ---------- secciones en blanco: menos líneas, más aire ---------- */
+.sec{border-top:0}
+.srv li{color:#2A303B}
+.srv:hover{background:linear-gradient(90deg,rgba(255,255,255,.75),transparent)}
+.paso::before{box-shadow:none}
+.pr__tag b{color:#0B7A4B;border-color:rgba(11,122,75,.3);background:rgba(11,122,75,.07)}
+.pr__tipo{color:var(--blue)}
+
+/* ---------- Minimarket GT: luz azul que se mueve y piezas suaves ---------- */
+#disponible{overflow:hidden;isolation:isolate}
+.aurora{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;animation:deriva 24s ease-in-out infinite alternate;will-change:transform}
+.aurora i:nth-child(1){width:min(760px,120vw);aspect-ratio:1.25;right:-12%;top:6%;background:radial-gradient(closest-side,rgba(47,140,255,.24),rgba(47,140,255,.07) 55%,transparent)}
+.aurora i:nth-child(2){width:min(620px,110vw);aspect-ratio:1;left:-14%;top:38%;background:radial-gradient(closest-side,rgba(56,214,255,.20),rgba(56,214,255,.05) 55%,transparent);animation-duration:30s;animation-delay:-9s}
+.aurora i:nth-child(3){width:min(700px,120vw);aspect-ratio:1.3;right:2%;top:60%;background:radial-gradient(closest-side,rgba(30,107,255,.20),rgba(30,107,255,.05) 55%,transparent);animation-duration:34s;animation-delay:-17s}
+@keyframes deriva{0%{transform:translate(0,0) scale(1)}50%{transform:translate(5%,-4%) scale(1.08)}100%{transform:translate(-4%,3%) scale(.94)}}
+
+/* ficha sin tabla: pares sueltos */
+.ficha{border-top:0;display:grid;gap:16px 28px;margin-bottom:34px}
+@media (min-width:560px){.ficha{grid-template-columns:1fr 1fr}}
+.ficha div{display:block;padding:0;border:0}
+.ficha dt{font-size:10.5px;line-height:1.7;color:var(--blue)}
+.ficha dd{color:#262B35;font-size:.93rem;line-height:1.45}
+
+/* aparatos con sombras de papel y movimiento lento */
+.laptop__lid{box-shadow:0 0 0 1px rgba(14,17,22,.14),0 46px 80px -42px rgba(14,17,22,.55),0 0 120px -30px rgba(47,140,255,.35)}
+.laptop__screen::after{background:linear-gradient(125deg,rgba(255,255,255,.08),transparent 35%)}
+.phone{box-shadow:0 0 0 1px rgba(14,17,22,.2),0 34px 60px -30px rgba(14,17,22,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+.equipos .phone,.telefonos .phone{animation:flotar2 7s ease-in-out infinite}
+.telefonos figure:nth-child(2) .phone{animation-delay:-2.3s}
+.telefonos figure:nth-child(3) .phone{animation-delay:-4.6s}
+@keyframes flotar2{50%{transform:translateY(-9px)}}
+.tabs{background:rgba(255,255,255,.85);border-color:var(--line2);border-radius:999px;padding:4px}
+.tab{border-radius:999px}
+.tab[aria-selected="true"]{background:var(--tx);color:#fff}
+
+/* tarjetas suaves en lugar de cuadrícula */
+.ahorro,.clave,.inversion{background:rgba(255,255,255,.78);border:0;border-radius:18px;box-shadow:0 1px 0 rgba(14,17,22,.04),0 22px 44px -32px rgba(14,17,22,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.claves{border:0;gap:14px}
+.clave{transition:transform .5s var(--ease),background .4s}
+.clave:hover{background:#fff;transform:translateY(-4px)}
+.clave svg{width:44px;height:44px;padding:10px;border-radius:14px;background:rgba(31,95,224,.08)}
+.inversion{padding:26px 30px;margin-top:64px}
+
+/* ---------- próximamente ---------- */
+.pronto{background:radial-gradient(640px 400px at 0% 0%,rgba(47,140,255,.10),transparent 60%),#fff;border-color:var(--line);border-radius:22px;box-shadow:0 30px 60px -45px rgba(14,17,22,.35)}
+.pronto::before{display:none}
+.estado{color:#7A4F00;border-color:rgba(176,120,0,.35);background:rgba(255,194,77,.16)}
+.estado i{background:#E0A200}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(224,162,0,.45)}70%,100%{box-shadow:0 0 0 9px rgba(224,162,0,0)}}
+.pronto__logo::before{background:radial-gradient(closest-side,rgba(47,140,255,.16),transparent)}
+.pronto__logo img{filter:drop-shadow(0 10px 18px rgba(30,107,255,.25))}
+.concepto{background:var(--panel2);border-color:var(--line2);border-radius:14px;box-shadow:0 30px 60px -40px rgba(14,17,22,.45)}
+.concepto__bar{background:#fff}
+.concepto__bar .pts i{background:#DAD8D1}
+.c-libre{background:#14A06A}.c-limpieza{background:#E0A200}
+.hab{background:#fff;border-radius:10px}
+.hab__top svg{color:var(--blue)}
+.hab--libre .hab__e{color:#0B7A4B}
+.hab--ocupada{background:rgba(31,95,224,.07);border-color:rgba(31,95,224,.35)}
+.hab--ocupada .hab__e{color:var(--blue)}
+.hab--limpieza{border-color:rgba(176,120,0,.45)}
+.hab--limpieza .hab__e{color:#7A4F00}
+
+/* ---------- contacto, botón flotante y visor ---------- */
+.dato a:hover{color:var(--blue)}
+.wa-flota{background:#fff;border-color:var(--line2);color:#14A24A;box-shadow:0 14px 30px -14px rgba(14,17,22,.45)}
+.visor::backdrop{background:rgba(245,244,239,.94)}
+.visor img{box-shadow:0 0 0 1px var(--line2),0 30px 80px -20px rgba(14,17,22,.45)}
+.visor button{background:#fff}
+@media (prefers-reduced-motion:reduce){.aurora i,.equipos .phone,.telefonos .phone{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top oscuro" id="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="ByTe Software, inicio">
+      <span data-bmark="cab"></span>
+      <span class="marca__txt">ByTe <span>Software</span></span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#presentacion">Presentación</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#disponible">Disponible</a>
+      <a href="#proximamente">Próximamente</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--sec btn--sm" data-wa href="#contacto">Contactar</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- ================= PORTADA ================= -->
+  <section class="hero" id="hero">
+    <div class="hero__guias"></div>
+    <div class="hero__luz"></div>
+    <div class="wrap hero__in">
+      <div class="logo-stage" aria-hidden="true">
+        <div class="anillo">
+          <svg viewBox="0 0 400 400" fill="none">
+            <circle cx="200" cy="200" r="198" stroke="rgba(255,255,255,.07)"/>
+            <circle cx="200" cy="200" r="186" stroke="rgba(120,180,255,.22)" stroke-dasharray="1 7.5"/>
+            <path d="M200 2a198 198 0 0 1 171 99" stroke="url(#arco)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M200 398a198 198 0 0 1-171-99" stroke="url(#arco2)" stroke-width="1.4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="arco" x1="200" y1="2" x2="371" y2="101" gradientUnits="userSpaceOnUse"><stop stop-color="#38D6FF" stop-opacity="0"/><stop offset="1" stop-color="#38D6FF"/></linearGradient>
+              <linearGradient id="arco2" x1="200" y1="398" x2="29" y2="299" gradientUnits="userSpaceOnUse"><stop stop-color="#2F8CFF" stop-opacity="0"/><stop offset="1" stop-color="#2F8CFF"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div data-bmark="hero"></div>
+      </div>
+      <div class="wordmark" aria-hidden="true">
+        <svg viewBox="-4 -14 680 120">
+          <g class="wl" style="--k:0"><path fill="#fff" fill-rule="evenodd" d="M0,0 H90 Q104,0 104,14 V36 Q104,46 96,50 Q108,54 108,66 V86 Q108,100 94,100 H0 Z M17,17 V40 H86 V17 Z M17,60 V83 H90 V60 Z"/></g>
+          <g class="wl" style="--k:1"><path fill="#fff" transform="translate(178 0)" d="M0,0 H22 L65,42 L108,0 H130 L74,56 V100 H56 V56 Z"/></g>
+          <g class="wl" style="--k:2"><g fill="#fff" transform="translate(378 0)"><rect width="114" height="17"/><rect x="48.5" width="17" height="100"/></g></g>
+          <g class="wl" style="--k:3"><g transform="translate(562 0)"><rect x="4" y="-6" width="110" height="18" fill="#2F8CFF"/><g fill="#fff"><rect y="40" width="108" height="17"/><rect y="40" width="17" height="60"/><rect y="83" width="110" height="17"/></g></g></g>
+        </svg>
+        <div class="wordmark__sub"><i></i><span>SOFTWARE</span><i></i></div>
+      </div>
+
+      <p class="label in-1">Estudio de desarrollo de software · Quetzaltenango, Guatemala</p>
+      <h1 class="in-2">Software profesional para negocios que quieren <span class="serif grad">crecer.</span></h1>
+      <p class="hero__sub in-3">Diseñamos y desarrollamos páginas web, catálogos digitales y sistemas a la medida que ordenan la operación de un negocio y le dan una imagen a la altura.</p>
+      <div class="hero__cta in-4">
+        <a class="btn btn--pri" href="#disponible">Ver nuestro trabajo <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--sec" data-wa href="#contacto"><svg data-ic="wa"></svg>Solicitar información</a>
+      </div>
+    </div>
+    <nav class="hero__indice wrap in-4" aria-label="Contenido">
+      <ol>
+        <li><a href="#presentacion">Presentación <span>01</span></a></li>
+        <li><a href="#servicios">Servicios <span>02</span></a></li>
+        <li><a href="#disponible">Disponible <span>03</span></a></li>
+        <li><a href="#proximamente">Próximamente <span>04</span></a></li>
+        <li><a href="#contacto">Contacto <span>05</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <!-- ================= 01 PRESENTACIÓN ================= -->
+  <section class="sec" id="presentacion">
+    <div class="wrap sec__grid">
+      <p class="label rv">01 — Presentación</p>
+      <div>
+        <p class="manifiesto rv">ByTe Software es un estudio de desarrollo con base en Quetzaltenango. <em>Creamos herramientas digitales que ayudan a los negocios a vender mejor, controlar su operación y presentarse con una imagen profesional.</em></p>
+        <div class="pilares">
+          <div class="pilar rv"><span class="pilar__n">/01</span><h3>Diseño profesional</h3><p>Interfaces claras y modernas que transmiten confianza desde el primer vistazo.</p></div>
+          <div class="pilar rv" style="transition-delay:.12s"><span class="pilar__n">/02</span><h3>Hecho a la medida</h3><p>Cada solución se adapta a la forma de trabajar del negocio, no al revés.</p></div>
+          <div class="pilar rv" style="transition-delay:.24s"><span class="pilar__n">/03</span><h3>Cercanía local</h3><p>Atención directa en Quetzaltenango, con implementación y capacitación en el propio negocio.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 SERVICIOS ================= -->
+  <section class="sec" id="servicios">
+    <div class="wrap sec__grid">
+      <p class="label rv">02 — Servicios</p>
+      <div>
+        <h2 class="rv">Lo que podemos hacer por tu <span class="serif">negocio.</span></h2>
+        <p class="sec__intro rv">Desde la primera impresión en internet hasta el control diario de ventas e inventario.</p>
+        <div class="servicios" id="lista-servicios"></div>
+        <div class="proceso">
+          <p class="label rv">Metodología</p>
+          <h3 class="rv">Un proceso claro, de principio a fin.</h3>
+          <ol class="pasos">
+            <li class="paso rv"><span>01</span><h4>Diagnóstico</h4><p>Conocemos el negocio, cómo trabaja hoy y qué necesita resolver.</p></li>
+            <li class="paso rv" style="transition-delay:.1s"><span>02</span><h4>Propuesta</h4><p>Definimos alcance, tiempos e inversión antes de empezar.</p></li>
+            <li class="paso rv" style="transition-delay:.2s"><span>03</span><h4>Desarrollo</h4><p>Construimos la solución y la revisamos juntos en cada etapa.</p></li>
+            <li class="paso rv" style="transition-delay:.3s"><span>04</span><h4>Entrega</h4><p>Publicamos, capacitamos al equipo y dejamos todo funcionando.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 DISPONIBLE ================= -->
+  <section class="sec" id="disponible">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec__grid">
+        <p class="label rv">03 — Disponible ahora</p>
+        <div>
+          <h2 class="rv">Soluciones listas para <span class="serif">implementar.</span></h2>
+          <p class="sec__intro rv">Productos propios, en funcionamiento, que se configuran para cada negocio.</p>
+        </div>
+      </div>
+      <div id="lista-productos"></div>
+    </div>
+  </section>
+
+  <!-- ================= 04 PRÓXIMAMENTE ================= -->
+  <section class="sec" id="proximamente">
+    <div class="wrap">
+      <div class="sec__grid">
+        <p class="label rv">04 — Próximamente</p>
+        <div>
+          <h2 class="rv">Lo que estamos <span class="serif">construyendo.</span></h2>
+          <p class="sec__intro rv">Productos propios en desarrollo. Se anuncian aquí antes de su lanzamiento.</p>
+        </div>
+      </div>
+      <div id="lista-proximos"></div>
+    </div>
+  </section>
+
+  <!-- ================= 05 CONTACTO ================= -->
+  <section class="sec" id="contacto">
+    <div class="wrap">
+      <p class="label rv">05 — Contacto</p>
+      <div class="contacto" style="margin-top:30px">
+        <div class="rv">
+          <h2>Hablemos de tu <span class="serif grad">proyecto.</span></h2>
+          <p class="sec__intro">Contanos qué necesita tu negocio y te respondemos con una propuesta.</p>
+          <div class="hero__cta" style="justify-content:flex-start;margin-top:30px">
+            <a class="btn btn--pri" data-wa href="#contacto"><svg data-ic="wa"></svg>Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <dl class="datos rv" id="datos"></dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie-pag">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><span data-bmark="pie"></span><span class="marca__txt">ByTe <span>Software</span></span></a>
+    <span>© <span id="anio"></span> ByTe Software · <span id="ciudad"></span></span>
+    <span id="actualizado"></span>
+  </div>
+</footer>
+
+<a class="wa-flota" data-wa href="#contacto" aria-label="Escribir por WhatsApp"><svg data-ic="wa"></svg></a>
+
+<dialog class="visor" id="visor" aria-label="Captura ampliada">
+  <button type="button" aria-label="Cerrar">×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script>
+/* =====================================================================
+   EDITÁ AQUÍ — datos del portafolio
+   · SERVICIOS: lo que podemos hacer.
+   · PRODUCTOS: lo que tenemos disponible. Para agregar uno, copiá el
+     bloque { ... } de Minimarket GT y cambiale textos e imágenes (img/).
+   · PROXIMOS: lo que está en desarrollo (sección "Próximamente").
+     Cuando un producto salga, se pasa de PROXIMOS a PRODUCTOS.
+   ===================================================================== */
+const CONFIG = {
+  whatsapp: "50231389128",   // Número con código de país (502), sin + ni espacios
+  mensaje: "Hola ByTe Software, vi su portafolio y quiero información.",
+  tiktok: "",     // Usuario de TikTok sin @ (opcional)
+  correo: "",     // Correo de contacto (opcional)
+  ciudad: "Quetzaltenango, Guatemala",
+  actualizado: "29 de noviembre de 2026",
+};
+
+const SERVICIOS = [
+  {
+    titulo: "Páginas web corporativas",
+    texto: "Sitios rápidos y profesionales que presentan la empresa, sus servicios y la forma de contactarla. La primera impresión de un negocio hoy está en internet.",
+    incluye: ["Diseño a la medida de la marca", "Adaptado a celular, tablet y computadora", "Ubicación, horarios y botones de contacto", "Publicación en internet"],
+    mensaje: "Hola ByTe Software, me interesa una página web para mi negocio.",
+  },
+  {
+    titulo: "Catálogos digitales con pedidos por WhatsApp",
+    texto: "Productos con foto, precio y categoría en un solo link. El cliente elige y envía su pedido directo al WhatsApp del negocio.",
+    incluye: ["Catálogo organizado por categorías", "Pedido directo a WhatsApp", "Link listo para redes sociales", "Actualización de productos y precios"],
+    mensaje: "Hola ByTe Software, me interesa un catálogo digital con pedidos por WhatsApp.",
+  },
+  {
+    titulo: "Sistemas a la medida",
+    texto: "Software para ventas, inventario, citas, cobros o control interno, diseñado según el proceso real de cada negocio.",
+    incluye: ["Usuarios con permisos por rol", "Reportes para tomar decisiones", "Acceso desde cualquier dispositivo", "Capacitación al equipo"],
+    mensaje: "Hola ByTe Software, necesito un sistema a la medida para mi negocio.",
+  },
+];
+
+const PRODUCTOS = [
+  {
+    id: "minimarket-gt",
+    nombre: "Minimarket GT",
+    tipo: "Sistema de punto de venta e inventario",
+    estado: "Disponible",
+    descripcion: "Cobro con la cámara del celular, inventario que se actualiza con cada venta y control de caja por turno. Al cerrar el día, el negocio sabe exactamente qué vendió y cuánto ganó.",
+    ficha: [
+      ["Plataforma", "Web: celular, tablet y computadora, sin instalar nada"],
+      ["Códigos", "Lectura con la cámara del dispositivo"],
+      ["Pagos", "Efectivo, tarjeta y transferencia, con cálculo de vuelto"],
+      ["Inventario", "Existencias, kardex y ajustes por producto"],
+      ["Caja", "Apertura, retiros, depósitos y cierre por turno"],
+      ["Reportes", "Utilidad y margen por producto, exportación a CSV"],
+      ["Usuarios", "Accesos por usuario y manejo de varias tiendas"],
+      ["Ideal para", "Tiendas, minimarkets, ferreterías y farmacias"],
+    ],
+    pantallas: [   // capturas de compu (800×499)
+      { img: "img/pc-inicio.webp",    titulo: "Inicio",    texto: "Resumen de ventas, gastos, compras y anulaciones del período." },
+      { img: "img/pc-caja.webp",      titulo: "Caja",      texto: "Turno abierto, movimientos y efectivo esperado en caja." },
+      { img: "img/pc-productos.webp", titulo: "Productos", texto: "Catálogo con precios, existencias, kardex y ajustes." },
+      { img: "img/pc-reportes.webp",  titulo: "Reportes",  texto: "Utilidad y margen por producto, con exportación a CSV." },
+    ],
+    celular: { img: "img/cel-productos.webp", titulo: "Productos desde el celular" },
+    flujo: {
+      titulo: "Cobrar toma segundos.",
+      texto: "El celular hace de lector de códigos. Cada producto escaneado entra al carrito con su precio y existencia, y el cobro calcula el vuelto automáticamente.",
+      pasos: [
+        { img: "img/cel-escanear.webp", titulo: "Escanear el producto" },
+        { img: "img/cel-vender.webp",   titulo: "Revisar el carrito" },
+        { img: "img/cel-cobrar.webp",   titulo: "Cobrar y dar vuelto" },
+      ],
+    },
+    ahorro: { monto: "Q230", titulo: "Sin comprar equipo adicional", texto: "Un lector de códigos cuesta alrededor de Q230. El sistema usa la cámara del celular o la tablet." },
+    claves: [
+      { icono: "scan",  titulo: "Cobro con la cámara",       texto: "Sin lector dedicado: el celular escanea los códigos de barras." },
+      { icono: "box",   titulo: "Inventario automático",     texto: "Cada venta descuenta existencias al instante." },
+      { icono: "caja",  titulo: "Caja cuadrada al centavo",  texto: "Movimientos y cierre por turno, con efectivo esperado." },
+      { icono: "chart", titulo: "Utilidad real",             texto: "Reportes de ganancia y margen por producto." },
+    ],
+    precio: "",   // Ej: "Q150 al mes". Vacío = "A cotizar según el negocio"
+    boton: "Solicitar demostración",
+    mensaje: "Hola ByTe Software, quiero una demostración del sistema Minimarket GT.",
+  },
+];
+const PROXIMOS = [   // Productos en desarrollo: se muestran como "Próximamente"
+  {
+    id: "autohoteles-byte",
+    nombre: "Autohoteles Byte",
+    tipo: "SaaS: software en la nube para autohoteles",
+    estado: "En desarrollo",
+    etiqueta: "SaaS",
+    logo: "img/autohoteles-ab.webp",
+    descripcion: "Un sistema en la nube para administrar un autohotel desde cualquier dispositivo: habitaciones, tiempos, cobros y caja en un solo lugar, sin instalar servidores.",
+    modulos: [
+      ["Habitaciones en tiempo real", "Estado de cada habitación y tiempo de ocupación a la vista."],
+      ["Cobro por tiempo", "Tarifas y cobros calculados según el tiempo de uso."],
+      ["Caja por turno", "Movimientos, cobros y cierre de cada turno."],
+      ["Reportes", "Ocupación e ingresos para tomar mejores decisiones."],
+    ],
+    concepto: "habitaciones",   // dibuja el panel de habitaciones
+    nota: "Fecha de lanzamiento por confirmar",
+    boton: "Avisarme del lanzamiento",
+    mensaje: "Hola ByTe Software, quiero que me avisen cuando Autohoteles Byte esté disponible.",
+  },
+];
+/* ===================== fin de la zona para editar ===================== */
+
+const ICONO_WA = '<svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>';
+const LINEA = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONOS = {
+  scan:  "M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10",
+  box:   "M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8",
+  caja:  "M4 11h16v9H4zM7 11V5h10v6M8 15h2M14 15h2M8 18h8",
+  chart: "M5 20V11M11 20V5M17 20v-6M3 20h18",
+  pin:   "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  mail:  "M3 6h18v12H3zM3 7l9 6 9-6",
+  tiktok:"M15 3v10.5a3.5 3.5 0 1 1-3.5-3.5M15 3c.3 2.6 2.2 4.4 5 4.6",
+};
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const wa = (msg) => CONFIG.whatsapp
+  ? `https://wa.me/${CONFIG.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg || CONFIG.mensaje)}`
+  : "#contacto";
+const dos = (n) => String(n).padStart(2, "0");
+const ext = () => CONFIG.whatsapp ? ' target="_blank" rel="noopener"' : "";
+
+/* ---- B pixelada de ByTe (misma del video) ---- */
+const SQ = [[184,224,46,44,"#4FD2FF"],[316,234,50,50,"#2C8EFF"],[90,297,34,34,"#45C6FF"],[244,296,64,62,"#2F95FF"],[143,352,67,67,"#3FB8FF"],[316,372,60,60,"#2A86FF"],[44,424,36,34,"#3AB0FF"],[225,440,93,90,"#2C8CFF"],[108,475,54,54,"#45C0FF"],[221,591,38,38,"#2E8FFF"]];
+const B_TOP = "M318,68 H625 A172,172 0 0 1 625,412 V302 A62,62 0 0 0 625,178 H318 Z";
+const B_LOW = "M425,302 H632 A195.5,195.5 0 0 1 632,693 H318 V515 H425 V580 H628 A82.5,82.5 0 0 0 628,415 H425 Z";
+const rnd = (x) => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s); };
+function bMark(id, animada) {
+  const sq = SQ.map(([x, y, w, h, c], i) => {
+    const st = animada ? ` class="sq" style="--dx:${((rnd(i * 4.1 + 1) - .5) * 900).toFixed(0)}px;--dy:${((rnd(i * 2.7 + 5) - .5) * 700).toFixed(0)}px;--r:${((rnd(i * 9.3) - .5) * 220).toFixed(0)}deg;--d:${(.2 + i * .055).toFixed(2)}s"` : "";
+    return `<rect${st} x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" opacity=".95" stroke="rgba(10,40,120,.35)" stroke-width="2"/>`;
+  }).join("");
+  return `<svg class="${animada ? "bm" : "b"}" viewBox="20 40 830 680" aria-hidden="true">
+    <defs>
+      <linearGradient id="${id}t" x1="318" y1="68" x2="800" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5BE0FF"/><stop offset="1" stop-color="#2B8EFF"/></linearGradient>
+      <linearGradient id="${id}l" x1="420" y1="300" x2="820" y2="700" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#36AEFF"/><stop offset="1" stop-color="#1453EE"/></linearGradient>
+      <linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="${id}c"><path d="${B_TOP}"/><path d="${B_LOW}"/></clipPath>
+    </defs>
+    <g class="${animada ? "flota" : ""}">
+      ${sq}
+      <g class="${animada ? "cuerpo" : ""}">
+        <path d="${B_TOP}" fill="url(#${id}t)" stroke="rgba(8,34,110,.45)" stroke-width="2.5"/>
+        <path d="${B_LOW}" fill="url(#${id}l)" stroke="rgba(8,34,110,.45)" stroke-width="2.5"/>
+        ${animada ? `<g clip-path="url(#${id}c)"><rect class="barrido" x="0" y="0" width="240" height="800" fill="url(#${id}s)"/></g>` : ""}
+      </g>
+    </g>
+  </svg>`;
+}
+
+/* ---- render ---- */
+function renderServicios() {
+  document.getElementById("lista-servicios").innerHTML = SERVICIOS.map((s, i) => `
+    <article class="srv rv">
+      <span class="srv__n">${dos(i + 1)}</span>
+      <div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></div>
+      <div><p class="srv__inc">Incluye</p><ul>${(s.incluye || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    </article>`).join("");
+}
+
+const telefono = (g, extra = "") => `<button class="phone" type="button" data-zoom="${esc(g.img)}" data-pie="${esc(g.titulo)}"${extra}><img src="${esc(g.img)}" alt="${esc(g.titulo)}" loading="lazy" decoding="async"></button>`;
+
+function renderProducto(p, i) {
+  const pc = p.pantallas || [];
+  const f = p.flujo;
+  return `<article class="producto" id="${esc(p.id)}">
+    <div class="pr__top">
+      <div class="rv">
+        <div class="pr__tag"><span>Producto ${dos(i + 1)}</span>${p.estado ? `<b>${esc(p.estado)}</b>` : ""}</div>
+        <h3 class="pr__nombre">${esc(p.nombre)}</h3>
+        <p class="pr__tipo">${esc(p.tipo)}</p>
+        <p class="pr__desc">${esc(p.descripcion)}</p>
+        ${p.ficha ? `<dl class="ficha">${p.ficha.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>` : ""}
+        <div class="pr__cta">
+          <a class="btn btn--pri" href="${esc(wa(p.mensaje))}"${ext()}>${esc(p.boton || "Solicitar información")} <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      ${pc.length ? `<div class="rv" style="transition-delay:.15s">
+        <div class="equipos">
+          <div class="laptop"><div class="laptop__lid">
+            <button class="laptop__screen" type="button" data-zoom="${esc(pc[0].img)}" data-pie="${esc(pc[0].texto || pc[0].titulo)}" aria-label="Ver captura en grande">
+              ${pc.map((g, k) => `<img src="${esc(g.img)}" alt="Pantalla ${esc(g.titulo)} de ${esc(p.nombre)}" class="${k === 0 ? "on" : ""}" loading="lazy" decoding="async" data-texto="${esc(g.texto || g.titulo)}">`).join("")}
+            </button></div><div class="laptop__base"></div></div>
+          ${p.celular ? telefono(p.celular) : ""}
+        </div>
+        <div class="equipos__ctrl">
+          <div class="tabs" role="tablist" aria-label="Pantallas de ${esc(p.nombre)}">${pc.map((g, k) => `<button class="tab" role="tab" type="button" aria-selected="${k === 0}">${esc(g.titulo)}</button>`).join("")}</div>
+          <p class="pie" aria-live="polite">${esc(pc[0].texto || "")}</p>
+        </div>
+      </div>` : ""}
+    </div>
+
+    ${f ? `<div class="flujo">
+      <div class="flujo__txt rv">
+        <p class="label">Flujo de venta</p>
+        <h4>${esc(f.titulo)}</h4>
+        <p>${esc(f.texto)}</p>
+        ${p.ahorro ? `<div class="ahorro"><strong>${esc(p.ahorro.monto)}</strong><p><b>${esc(p.ahorro.titulo)}</b>${esc(p.ahorro.texto)}</p></div>` : ""}
+      </div>
+      <div class="telefonos rv" style="transition-delay:.15s">${f.pasos.map((g, k) => `<figure>${telefono(g)}<figcaption><span>${dos(k + 1)}</span>${esc(g.titulo)}</figcaption></figure>`).join("")}</div>
+    </div>` : ""}
+
+    ${p.claves ? `<div class="claves">${p.claves.map((c, k) => `<div class="clave rv" style="transition-delay:${k * 80}ms">${LINEA(ICONOS[c.icono] || ICONOS.box)}<h5>${esc(c.titulo)}</h5><p>${esc(c.texto)}</p></div>`).join("")}</div>` : ""}
+
+    <div class="inversion rv">
+      <div><small>Inversión</small><p>${p.precio ? esc(p.precio) : `A cotizar <span>según el tamaño y las necesidades del negocio.</span>`}</p></div>
+      <a class="btn btn--sec" href="${esc(wa(p.mensaje))}"${ext()}>${ICONO_WA}${esc(p.boton || "Solicitar información")}</a>
+    </div>
+  </article>`;
+}
+
+const hms = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(dos).join(":");
+const CARRO = LINEA("M3 17h18M5 17v-3l2-5h10l2 5v3M7.5 13.5h.01M16.5 13.5h.01M5 17v2M19 17v2");
+
+function conceptoHabitaciones(p) {
+  const H = [["01", "ocupada", 4360], ["02", "libre"], ["03", "ocupada", 2285], ["04", "limpieza"], ["05", "libre"], ["06", "ocupada", 7551], ["07", "ocupada", 558], ["08", "libre"]];
+  const n = (e) => H.filter((h) => h[1] === e).length;
+  const nombreEstado = { libre: "Libre", ocupada: "Ocupada", limpieza: "Limpieza" };
+  return `<div class="rv" style="transition-delay:.15s">
+    <div class="concepto" role="img" aria-label="Panel de control de habitaciones de ${esc(p.nombre)}">
+      <div class="concepto__bar"><span class="pts"><i></i><i></i><i></i></span><span>${esc(p.nombre)} · Habitaciones</span></div>
+      <div class="concepto__resumen"><span><i class="c-libre"></i>Libres ${n("libre")}</span><span><i class="c-ocupada"></i>Ocupadas ${n("ocupada")}</span><span><i class="c-limpieza"></i>Limpieza ${n("limpieza")}</span></div>
+      <div class="habs">${H.map(([num, e, s]) => `<div class="hab hab--${e}">
+        <div class="hab__top"><span>HAB ${num}</span>${e === "ocupada" ? CARRO : ""}</div>
+        <div>${e === "ocupada" ? `<div class="hab__t" data-s="${s}">${hms(s)}</div>` : ""}<span class="hab__e">${nombreEstado[e]}</span></div>
+      </div>`).join("")}</div>
+    </div>
+  </div>`;
+}
+
+function renderProximos() {
+  if (!PROXIMOS.length) {
+    document.getElementById("proximamente").remove();
+    document.querySelectorAll('a[href="#proximamente"]').forEach((a) => (a.closest("li") || a).remove());
+    return;
+  }
+  document.getElementById("lista-proximos").innerHTML = PROXIMOS.map((p) => `
+    <article class="pronto rv" id="${esc(p.id)}">
+      <div class="pronto__grid">
+        <div>
+          <div class="pr__tag"><span class="estado"><i></i>${esc(p.estado || "Próximamente")}</span>${p.etiqueta ? `<span>${esc(p.etiqueta)}</span>` : ""}</div>
+          ${p.logo ? `<div class="pronto__logo"><img src="${esc(p.logo)}" alt="Logo de ${esc(p.nombre)}" loading="lazy" decoding="async"></div>` : ""}
+          <h3 class="pr__nombre">${esc(p.nombre)}</h3>
+          <p class="pr__tipo">${esc(p.tipo)}</p>
+          <p class="pr__desc">${esc(p.descripcion)}</p>
+          ${p.modulos ? `<p class="srv__inc">En qué estamos trabajando</p><ol class="modulos">${p.modulos.map(([t, d], k) => `<li><span>${dos(k + 1)}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join("")}</ol>` : ""}
+          <div class="pronto__cta"><a class="btn btn--sec" href="${esc(wa(p.mensaje))}"${ext()}>${ICONO_WA}${esc(p.boton || "Avisarme del lanzamiento")}</a>${p.nota ? `<small>${esc(p.nota)}</small>` : ""}</div>
+        </div>
+        ${p.concepto === "habitaciones" ? conceptoHabitaciones(p) : ""}
+      </div>
+    </article>`).join("");
+  // Los tiempos de las habitaciones ocupadas corren en vivo
+  setInterval(() => document.querySelectorAll(".hab__t").forEach((t) => { t.dataset.s = +t.dataset.s + 1; t.textContent = hms(+t.dataset.s); }), 1000);
+}
+
+function renderContacto() {
+  const filas = [];
+  filas.push(["WhatsApp", CONFIG.whatsapp
+    ? `<a href="${esc(wa(CONFIG.mensaje))}" target="_blank" rel="noopener">${ICONO_WA}<span>+${esc(CONFIG.whatsapp.replace(/\D/g, "").replace(/^(\d{3})(\d{4})(\d{4})$/, "$1 $2 $3"))}</span></a>`
+    : `<span style="color:var(--tx3)">Pendiente de configurar</span>`]);
+  if (CONFIG.correo) filas.push(["Correo", `<a href="mailto:${esc(CONFIG.correo)}">${LINEA(ICONOS.mail)}<span>${esc(CONFIG.correo)}</span></a>`]);
+  if (CONFIG.tiktok) filas.push(["TikTok", `<a href="https://www.tiktok.com/@${encodeURIComponent(CONFIG.tiktok)}" target="_blank" rel="noopener">${LINEA(ICONOS.tiktok)}<span>@${esc(CONFIG.tiktok)}</span></a>`]);
+  filas.push(["Ubicación", `<span style="display:inline-flex;gap:10px;align-items:center">${LINEA(ICONOS.pin)}${esc(CONFIG.ciudad)}</span>`]);
+  document.getElementById("datos").innerHTML = filas.map(([a, b]) => `<div class="dato"><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+}
+
+function iniciar() {
+  document.querySelectorAll("[data-bmark]").forEach((el) => { el.outerHTML = bMark("bm-" + el.dataset.bmark, el.dataset.bmark === "hero"); });
+  document.querySelectorAll('svg[data-ic="wa"]').forEach((s) => { s.outerHTML = ICONO_WA; });
+
+  renderServicios();
+  document.getElementById("lista-productos").innerHTML = PRODUCTOS.map(renderProducto).join("");
+  renderProximos();
+  renderContacto();
+
+  document.querySelectorAll("a[data-wa]").forEach((a) => {
+    a.href = wa(CONFIG.mensaje);
+    if (CONFIG.whatsapp) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  if (!CONFIG.whatsapp) {
+    const av = document.createElement("div");
+    av.className = "aviso";
+    av.innerHTML = "Falta el número de WhatsApp: ponelo en <code>CONFIG.whatsapp</code> dentro de index.html para activar los botones.";
+    document.body.prepend(av);
+  }
+  document.getElementById("anio").textContent = new Date().getFullYear();
+  document.getElementById("ciudad").textContent = CONFIG.ciudad;
+  document.getElementById("actualizado").textContent = CONFIG.actualizado ? "Actualizado: " + CONFIG.actualizado : "";
+
+  // Pestañas de la laptop
+  document.querySelectorAll(".producto").forEach((pr) => {
+    const tabs = [...pr.querySelectorAll(".tab")];
+    const imgs = [...pr.querySelectorAll(".laptop__screen img")];
+    const pant = pr.querySelector(".laptop__screen");
+    const pie = pr.querySelector(".pie");
+    if (!tabs.length) return;
+    let actual = 0;
+    const elegir = (k) => {
+      actual = k;
+      tabs.forEach((t, j) => t.setAttribute("aria-selected", j === k));
+      imgs.forEach((im, j) => im.classList.toggle("on", j === k));
+      pie.textContent = imgs[k].dataset.texto;
+      pant.dataset.zoom = imgs[k].getAttribute("src");
+      pant.dataset.pie = imgs[k].dataset.texto;
+    };
+    // Las pantallas cambian solas cada 5 s hasta que el visitante toque una pestaña
+    let auto = matchMedia("(prefers-reduced-motion: reduce)").matches ? null
+      : setInterval(() => elegir((actual + 1) % tabs.length), 5000);
+    const parar = () => { clearInterval(auto); auto = null; };
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => { parar(); elegir(k); });
+      t.addEventListener("keydown", (e) => {
+        parar();
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { const n = (k + d + tabs.length) % tabs.length; elegir(n); tabs[n].focus(); }
+      });
+    });
+  });
+
+  // Visor de capturas
+  const visor = document.getElementById("visor");
+  document.addEventListener("click", (e) => {
+    const z = e.target.closest("[data-zoom]");
+    if (!z || typeof visor.showModal !== "function") return;
+    visor.querySelector("img").src = z.dataset.zoom;
+    visor.querySelector("img").alt = z.dataset.pie || "";
+    visor.querySelector("p").textContent = z.dataset.pie || "";
+    visor.showModal();
+  });
+  visor.addEventListener("click", (e) => { if (e.target === visor || e.target.closest("button")) visor.close(); });
+
+  // Aparición al hacer scroll
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
+    ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" }) : null;
+  document.querySelectorAll(".rv").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+
+  // Encabezado sólido, botón flotante y luz que sigue al cursor
+  const top = document.getElementById("top");
+  const flota = document.querySelector(".wa-flota");
+  const heroEl = document.getElementById("hero");
+  const alScroll = () => {
+    top.classList.toggle("solido", scrollY > 30);
+    top.classList.toggle("oscuro", scrollY < heroEl.offsetHeight - 72);   // encabezado oscuro solo sobre el banner
+    flota.classList.toggle("ver", scrollY > innerHeight * .8 && innerHeight + scrollY < document.body.scrollHeight - 300);
+  };
+  addEventListener("scroll", alScroll, { passive: true }); alScroll();
+  const hero = document.getElementById("hero");
+  if (matchMedia("(pointer:fine)").matches) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+      hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    });
+  }
+}
+iniciar();
+setTimeout(() => document.documentElement.classList.add("listo"), 4000);
+</script>
+</body>
+</html>
