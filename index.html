@@ -155,17 +155,19 @@ button{font:inherit;color:inherit}
 
 /* 02 servicios */
 .servicios{margin-top:64px;border-top:1px solid var(--line)}
-.srv{position:relative;display:grid;gap:14px;padding:34px 0 36px;border-bottom:1px solid var(--line);transition:background .4s}
+.srv{position:relative;display:grid;gap:26px;padding:40px 0 48px;border-bottom:1px solid var(--line);transition:background .4s;align-items:center}
+.srv > *{min-width:0}
+.srv__vis{order:-1}
 .srv::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:linear-gradient(90deg,var(--blue),var(--cyan) 40%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
 .srv:hover::before{transform:scaleX(1)}
-@media (min-width:900px){.srv{grid-template-columns:70px 1.15fr 1fr;gap:40px;padding:44px 0 46px}}
-.srv__n{font:13px var(--mono);color:var(--tx3);padding-top:6px}
+@media (min-width:900px){.srv{grid-template-columns:1fr 1fr;gap:52px;padding:60px 0 64px}.srv:nth-child(odd) .srv__vis{order:0}}
+.srv__n{display:block;font:13px var(--mono);color:var(--tx3);margin-bottom:12px}
 .srv h3{font-size:clamp(1.45rem,2.4vw,1.9rem);font-weight:500;letter-spacing:-.03em;line-height:1.15;margin:0 0 12px}
-.srv p{margin:0;color:var(--tx2);max-width:34em}
-.srv ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start;padding-top:6px}
-.srv li{display:grid;grid-template-columns:16px 1fr;gap:12px;font-size:.95rem;color:#C9D1DF}
-.srv li::before{content:"";width:5px;height:5px;margin-top:10px;background:var(--blue)}
-.srv__inc{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.srv__txt p{margin:0;color:var(--tx2);max-width:34em}
+.srv__txt ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start;padding-top:6px}
+.srv__txt li{display:grid;grid-template-columns:16px 1fr;gap:12px;font-size:.95rem;color:#C9D1DF}
+.srv__txt li::before{content:"";width:5px;height:5px;margin-top:10px;background:var(--blue)}
+.srv__txt .srv__inc{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:24px 0 4px}
 .proceso{margin-top:96px}
 .proceso h3{font-size:1.35rem;font-weight:500;letter-spacing:-.02em;margin:18px 0 34px}
 .pasos{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -383,8 +385,52 @@ body::after{opacity:.05;mix-blend-mode:multiply}
 
 /* ---------- secciones en blanco: menos líneas, más aire ---------- */
 .sec{border-top:0}
-.srv li{color:#2A303B}
-.srv:hover{background:linear-gradient(90deg,rgba(255,255,255,.75),transparent)}
+.srv__txt li{color:#2A303B}
+.srv:hover{background:none}
+
+/* imágenes de los servicios */
+.srv__vis{margin:0;display:grid;gap:12px}
+.srv__vis figcaption{font:11.5px/1.5 var(--mono);color:var(--tx3)}
+.lienzo{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:clamp(20px,3vw,32px);min-height:280px;
+  background:radial-gradient(420px 300px at 85% 0%,rgba(47,140,255,.17),transparent 65%),radial-gradient(380px 280px at 0% 100%,rgba(56,214,255,.13),transparent 62%),#fff;
+  box-shadow:0 1px 0 rgba(14,17,22,.04),0 26px 50px -36px rgba(14,17,22,.45)}
+.lienzo::after{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(closest-side,rgba(47,140,255,.10),transparent);animation:deriva 20s ease-in-out infinite alternate}
+.ventana{width:86%;border-radius:12px;overflow:hidden;background:#0d1222;box-shadow:0 0 0 1px rgba(14,17,22,.12),0 30px 60px -30px rgba(14,17,22,.6);transition:transform .6s var(--ease)}
+.srv:hover .ventana{transform:translateY(-4px)}
+.ventana__barra{display:flex;align-items:center;gap:10px;padding:7px 12px;background:#F1F0EB;border-bottom:1px solid var(--line)}
+.ventana__barra .pts{display:flex;gap:5px}
+.ventana__barra .pts i{width:8px;height:8px;border-radius:50%;background:#D9D7CF}
+.ventana__url{flex:1;min-width:0;font:10.5px var(--mono);color:var(--tx2);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ventana__img{display:block;width:100%;padding:0;border:0;background:#060912;cursor:zoom-in}
+.ventana__img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.lienzo .phone{position:absolute;right:5%;bottom:8%;--w:clamp(78px,24%,124px);animation:flotar2 7s ease-in-out infinite}
+.lienzo--catalogo{display:flex;align-items:center;justify-content:center}
+.phone--ui{position:relative!important;right:auto!important;bottom:auto!important;--w:clamp(168px,46%,214px)!important;cursor:default;animation:flotar2 8s ease-in-out infinite}
+.cat{aspect-ratio:1080/2090;border-radius:calc(var(--w)*.105);background:#F7F6F2;overflow:hidden;display:flex;flex-direction:column;color:#0E1116;text-align:left}
+.cat__top{display:flex;justify-content:space-between;align-items:baseline;padding:11px 12px 7px}
+.cat__top b{font-size:12px;font-weight:600;letter-spacing:-.01em}
+.cat__top span{font:8.5px var(--mono);color:var(--tx3);text-transform:uppercase;letter-spacing:.08em}
+.cat__chips{display:flex;gap:4px;padding:0 10px 8px}
+.cat__chips span{font-size:8px;padding:3px 7px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.cat__chips .on{background:#0E1116;border-color:#0E1116;color:#fff}
+.cat__grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 9px;align-content:start}
+.cat__item{position:relative;background:#fff;border-radius:9px;padding:4px 4px 5px;box-shadow:0 1px 0 rgba(14,17,22,.06)}
+.phone--ui .cat__item img{width:100%;aspect-ratio:1.25;object-fit:cover;border-radius:6px;background:#eee}
+.cat__item b{display:block;font-size:8px;font-weight:600;margin:4px 2px 0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat__item span{display:block;font:7.5px var(--mono);color:var(--blue);margin:1px 2px 0}
+.cat__item i{position:absolute;right:7px;top:7px;width:15px;height:15px;border-radius:50%;background:#0E1116;color:#fff;font:600 10px/15px var(--f);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
+.cat__barra{display:flex;align-items:center;gap:5px;margin:auto 9px 11px;padding:7px 9px;border-radius:9px;background:#14A24A;color:#fff;font-size:8.5px;font-weight:600}
+.cat__barra svg{width:11px;height:11px;flex:none}
+.cat__barra span,.cat__barra b{white-space:nowrap}
+.cat__barra b{margin-left:auto}
+.wa-msg{position:relative;z-index:2;align-self:flex-end;margin:0 0 6% -30px;width:min(200px,46%);background:#fff;border-radius:14px 14px 14px 4px;padding:11px 13px 8px;box-shadow:0 0 0 1px rgba(14,17,22,.06),0 22px 44px -22px rgba(14,17,22,.5);color:#1d2330;font-size:12px;line-height:1.45;animation:flotar2 7s ease-in-out -3s infinite}
+.wa-msg__top{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#0B7A4B;margin-bottom:6px}
+.wa-msg__top svg{width:14px;height:14px}
+.wa-msg p{margin:0 0 3px}
+.wa-msg ul{list-style:none;margin:0 0 4px;padding:0}
+.wa-msg time{display:block;text-align:right;font:9.5px var(--mono);color:var(--tx3)}
+@media (max-width:420px){.wa-msg{font-size:11px;margin-left:-40px}}
+@media (prefers-reduced-motion:reduce){.lienzo::after,.lienzo .phone,.phone--ui,.wa-msg{animation:none}}
 .paso::before{box-shadow:none}
 .pr__tag b{color:#0B7A4B;border-color:rgba(11,122,75,.3);background:rgba(11,122,75,.07)}
 .pr__tipo{color:var(--blue)}
@@ -647,18 +693,29 @@ const SERVICIOS = [
     texto: "Sitios rápidos y profesionales que presentan la empresa, sus servicios y la forma de contactarla. La primera impresión de un negocio hoy está en internet.",
     incluye: ["Diseño a la medida de la marca", "Adaptado a celular, tablet y computadora", "Ubicación, horarios y botones de contacto", "Publicación en internet"],
     mensaje: "Hola ByTe Software, me interesa una página web para mi negocio.",
+    visual: { tipo: "web", url: "bytesoftware-gt.github.io", img: "img/web-portafolio.webp", cel: "img/web-portafolio-cel.webp",
+              alt: "Este portafolio visto en una computadora", altCel: "Este portafolio visto en un celular",
+              pie: "Ejemplo real: este mismo sitio, en compu y en celular." },
   },
   {
     titulo: "Catálogos digitales con pedidos por WhatsApp",
     texto: "Productos con foto, precio y categoría en un solo link. El cliente elige y envía su pedido directo al WhatsApp del negocio.",
     incluye: ["Catálogo organizado por categorías", "Pedido directo a WhatsApp", "Link listo para redes sociales", "Actualización de productos y precios"],
     mensaje: "Hola ByTe Software, me interesa un catálogo digital con pedidos por WhatsApp.",
+    visual: { tipo: "catalogo", negocio: "Tu tienda",
+              productos: [["img/prod-coca.webp", "Coca-Cola Zero", "Q 8.00"], ["img/prod-bimbolete.webp", "Bimbolete", "Q 10.00"],
+                          ["img/prod-chiky.webp", "Galletas Chiky", "Q 2.50"], ["img/prod-nito.webp", "Nito Mix", "Q 5.00"]],
+              pedido: ["2 × Coca-Cola Zero", "1 × Bimbolete"], total: "Q 26.00",
+              pie: "Ejemplo con fotos reales de productos: el pedido llega armado a WhatsApp." },
   },
   {
     titulo: "Sistemas a la medida",
     texto: "Software para ventas, inventario, citas, cobros o control interno, diseñado según el proceso real de cada negocio.",
     incluye: ["Usuarios con permisos por rol", "Reportes para tomar decisiones", "Acceso desde cualquier dispositivo", "Capacitación al equipo"],
     mensaje: "Hola ByTe Software, necesito un sistema a la medida para mi negocio.",
+    visual: { tipo: "sistema", url: "Minimarket GT · Reportes", img: "img/pc-reportes.webp", cel: "img/cel-gasto.webp",
+              alt: "Reportes de utilidad del sistema Minimarket GT", altCel: "Registro de un gasto en Minimarket GT desde el celular",
+              pie: "Ejemplo real: Minimarket GT, sistema hecho por ByTe." },
   },
 ];
 
@@ -778,12 +835,48 @@ function bMark(id, animada) {
 }
 
 /* ---- render ---- */
+function visualServicio(v) {
+  if (!v) return "";
+  const pie = v.pie ? `<figcaption>${esc(v.pie)}</figcaption>` : "";
+  if (v.tipo === "catalogo") {
+    return `<figure class="srv__vis">
+      <div class="lienzo lienzo--catalogo">
+        <div class="phone phone--ui" aria-hidden="true"><div class="cat">
+          <div class="cat__top"><b>${esc(v.negocio)}</b><span>Catálogo</span></div>
+          <div class="cat__chips"><span class="on">Todo</span><span>Bebidas</span><span>Snacks</span></div>
+          <div class="cat__grid">${v.productos.map(([img, nombre, precio]) => `<div class="cat__item"><img src="${esc(img)}" alt="" loading="lazy" decoding="async"><b>${esc(nombre)}</b><span>${esc(precio)}</span><i>+</i></div>`).join("")}</div>
+          <div class="cat__barra">${ICONO_WA}<span>Pedir por WhatsApp</span><b>${esc(v.total)}</b></div>
+        </div></div>
+        <div class="wa-msg" role="img" aria-label="Mensaje de pedido que llega a WhatsApp">
+          <div class="wa-msg__top">${ICONO_WA}<span>Nuevo pedido</span></div>
+          <p>Hola, quiero pedir:</p>
+          <ul>${v.pedido.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <p><b>Total: ${esc(v.total)}</b></p>
+          <time>10:42</time>
+        </div>
+      </div>${pie}
+    </figure>`;
+  }
+  return `<figure class="srv__vis">
+    <div class="lienzo">
+      <div class="ventana">
+        <div class="ventana__barra"><span class="pts"><i></i><i></i><i></i></span><span class="ventana__url">${esc(v.url)}</span></div>
+        <button class="ventana__img" type="button" data-zoom="${esc(v.img)}" data-pie="${esc(v.pie || "")}"><img src="${esc(v.img)}" alt="${esc(v.alt || "")}" loading="lazy" decoding="async"></button>
+      </div>
+      ${v.cel ? telefono({ img: v.cel, titulo: v.altCel || v.pie || "" }) : ""}
+    </div>${pie}
+  </figure>`;
+}
+
 function renderServicios() {
   document.getElementById("lista-servicios").innerHTML = SERVICIOS.map((s, i) => `
     <article class="srv rv">
-      <span class="srv__n">${dos(i + 1)}</span>
-      <div><h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p></div>
-      <div><p class="srv__inc">Incluye</p><ul>${(s.incluye || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="srv__txt">
+        <span class="srv__n">${dos(i + 1)}</span>
+        <h3>${esc(s.titulo)}</h3><p>${esc(s.texto)}</p>
+        <p class="srv__inc">Incluye</p><ul>${(s.incluye || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
+      ${visualServicio(s.visual)}
     </article>`).join("");
 }
 
